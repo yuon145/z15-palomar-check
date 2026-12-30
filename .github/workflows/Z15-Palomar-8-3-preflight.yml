@@ -1,0 +1,28 @@
+# Run in a separate public caller repository only after publishing the source.
+# This file identifies the repository and commit. Keep it private until then.
+name: Z15 Palomar mechanical preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "I am a responsible author or maintainer and the pinned source is public"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: ${{ inputs.confirm && github.actor == 'yuon145' && github.repository_owner == 'yuon145' }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: yuon145/zarankiewicz-15-4-palomar
+      commit: 'e9e9daa5510f57c0dcd9518c14cbb7389ecdf4f9'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: z15check0001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
